@@ -101,7 +101,7 @@ const baseProducts = [
     ]
   },
 {
-    id: "camisa-brasil-2026-BLACK",
+    id: "camisa brasil 2026 BLACK",
     name: "Camisa BLACK Seleção Brasileira 2026",
     price: 69.9,
     category: "Brasil",

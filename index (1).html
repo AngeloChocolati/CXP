@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coxipó Clube | Catálogo Digital</title>
+    <meta
+      name="description"
+      content="Catálogo digital do Coxipó Clube com pedido automático pelo WhatsApp."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lobster&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=16" />
+  </head>
+  <body>
+    <header class="topbar catalog-header">
+      <a class="header-logo" id="headerLogoLink" href="#" aria-label="Coxipó Clube">
+        <img id="headerLogo" src="images/coxipo-logo-v2.png" alt="Coxipó Clube" />
+      </a>
+
+      <ul class="service-list" aria-label="Diferenciais da loja">
+        <li>Pedidos por Catálogo ou WhatsApp</li>
+        <li>Fazemos vídeo chamada</li>
+        <li>Reposições constantes</li>
+      </ul>
+
+      <label class="search-box" aria-label="Buscar produtos">
+        <input id="productSearch" type="search" placeholder="Faça sua busca" />
+        <span aria-hidden="true"></span>
+      </label>
+
+      <div class="header-actions">
+        <button class="icon-cart" id="openCart" type="button" aria-label="Abrir pedido">
+          <span class="cart-shape" aria-hidden="true"></span>
+          <strong id="cartCount">0</strong>
+        </button>
+        <button class="menu-lines" id="openMenu" type="button" aria-label="Abrir menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="site-menu" id="siteMenu">
+          <a href="#produtos">Produtos</a>
+          <button id="openLogin" type="button">Acesso Adm</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="heroSection">
+        <div class="hero-copy">
+          <span class="hero-kicker">Roupas esportivas Adulto e infantil</span>
+          <img class="hero-logo" id="heroLogo" src="images/coxipo-logo-v2.png" alt="Coxipó Clube" />
+          <p id="storeAddress">
+            R. Nossa Sra. Aparecida, 205 - COXIPÓ, Chácara dos Pinheiros,
+            Cuiabá - MT (Residência)
+          </p>
+        </div>
+      </section>
+
+      <div class="hero-actions">
+        <a href="#produtos" class="primary-link">Ver produtos</a>
+        <button class="ghost-link" id="quickOrder" type="button">Pedir no Whatsapp</button>
+      </div>
+
+      <section class="controls" aria-label="Filtros do catálogo">
+        <div>
+          <h3>Categorias</h3>
+          <div class="chip-row" id="categoryFilters"></div>
+        </div>
+        <div>
+          <h3>Filtrar por tipo</h3>
+          <div class="chip-row" id="tagFilters"></div>
+        </div>
+      </section>
+
+      <section class="product-section" id="produtos">
+        <div class="section-title">
+          <div>
+            <span>Catálogo</span>
+            <h3>Todos os produtos</h3>
+          </div>
+          <p id="resultCount"></p>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+    </main>
+
+    <aside class="drawer" id="cartDrawer" aria-label="Resumo do pedido">
+      <div class="drawer-backdrop" id="closeBackdrop"></div>
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <div>
+            <span>Seu pedido</span>
+            <h3 id="drawerStoreName">Coxipó Clube</h3>
+          </div>
+          <button id="closeCart" class="icon-button" type="button" aria-label="Fechar pedido">×</button>
+        </div>
+
+        <div class="cart-empty" id="cartEmpty">
+          <strong>Nenhum item adicionado.</strong>
+          <p>Escolha um produto do catálogo para montar a mensagem do WhatsApp.</p>
+        </div>
+
+        <div class="cart-list" id="cartList"></div>
+
+        <div class="cart-footer">
+          <div class="total-line">
+            <span>Total</span>
+            <strong id="cartTotal">R$ 0,00</strong>
+          </div>
+          <button class="whatsapp-button" id="sendWhatsapp" type="button">
+            Pedir no WhatsApp
+          </button>
+          <button class="clear-button" id="clearCart" type="button">Limpar pedido</button>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="attendant-modal" id="attendantModal" aria-label="Escolha de atendente">
+      <div class="attendant-backdrop" id="closeAttendantBackdrop"></div>
+      <div class="attendant-panel" role="dialog" aria-modal="true" aria-labelledby="attendantTitle">
+        <button
+          class="icon-button attendant-close"
+          id="closeAttendant"
+          type="button"
+          aria-label="Fechar escolha de atendente"
+        >
+          ×
+        </button>
+        <span class="eyebrow">Atendimento</span>
+        <h3 id="attendantTitle">Escolha com quem deseja falar</h3>
+        <p>Seu pedido será enviado pronto para o WhatsApp do atendente selecionado.</p>
+        <div class="attendant-options">
+          <button class="attendant-card" type="button" data-attendant="angelo">
+            <strong>Angelo</strong>
+            <span>(65) 9 9223-8057</span>
+          </button>
+          <button class="attendant-card" type="button" data-attendant="leticia">
+            <strong>Letícia</strong>
+            <span>(65) 9 9321-6615</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="detail-modal" id="detailModal" aria-label="Detalhes do produto">
+      <div class="detail-backdrop" id="closeDetailBackdrop"></div>
+      <div class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <button
+          class="icon-button detail-close"
+          id="closeDetail"
+          type="button"
+          aria-label="Fechar detalhes do produto"
+        >
+          ×
+        </button>
+        <div class="detail-gallery">
+          <img id="detailMainImage" src="" alt="" />
+          <div class="detail-thumbs" id="detailThumbs"></div>
+        </div>
+        <div class="detail-info">
+          <span class="detail-category" id="detailCategory"></span>
+          <h3 id="detailTitle"></h3>
+          <p id="detailDescription"></p>
+          <strong id="detailPrice"></strong>
+          <div class="detail-actions">
+            <button class="add-button detail-add" id="detailAdd" type="button">
+              Adicionar ao pedido
+            </button>
+            <button class="ghost-link detail-whatsapp" id="detailWhatsapp" type="button">
+              Pedir no Whatsapp
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="login-modal" id="loginModal" aria-label="Login administrativo">
+      <div class="login-backdrop" id="closeLoginBackdrop"></div>
+      <form class="login-panel" id="loginForm" aria-labelledby="loginTitle">
+        <button class="icon-button login-close" id="closeLogin" type="button" aria-label="Fechar login">×</button>
+        <span class="eyebrow">Administração</span>
+        <h3 id="loginTitle">Acesso Adm</h3>
+        <label>
+          Usuário
+          <input id="adminUser" type="text" autocomplete="username" required />
+        </label>
+        <label>
+          Senha
+          <input id="adminPass" type="password" autocomplete="current-password" required />
+        </label>
+        <p class="login-error" id="loginError" hidden>Usuário ou senha incorretos.</p>
+        <button class="whatsapp-button" type="submit">Entrar</button>
+      </form>
+    </aside>
+
+    <aside class="admin-modal" id="adminModal" aria-label="Painel de gestão">
+      <div class="admin-backdrop" id="closeAdminBackdrop"></div>
+      <div class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+        <div class="admin-header">
+          <div>
+            <span class="eyebrow">Painel</span>
+            <h3 id="adminTitle">Gestão de anúncios</h3>
+          </div>
+          <button class="icon-button" id="closeAdmin" type="button" aria-label="Fechar painel">×</button>
+        </div>
+
+        <div class="admin-tabs" role="tablist" aria-label="Áreas do painel administrativo">
+          <button class="admin-tab active" type="button" data-admin-tab="products">Anúncios</button>
+          <button class="admin-tab" type="button" data-admin-tab="inventory">Estoque</button>
+          <button class="admin-tab" type="button" data-admin-tab="settings">Personalização</button>
+        </div>
+
+        <div class="admin-tab-panel active" data-admin-panel="products">
+          <form class="admin-form" id="adminProductForm">
+            <h4 id="adminFormTitle">Adicionar produto</h4>
+            <p class="admin-form-note" id="adminFormNote">
+              Para editar um anúncio, clique em “Editar” na lista.
+            </p>
+            <label>
+              Foto do Produto
+              <input id="adminPhoto" type="file" accept="image/*" required />
+            </label>
+            <label>
+              Título
+              <input id="adminTitleInput" type="text" required />
+            </label>
+            <label>
+              Descrição
+              <textarea id="adminDescription" rows="3" required></textarea>
+            </label>
+            <label>
+              Preço
+              <input id="adminPrice" type="text" inputmode="decimal" placeholder="Ex: 49,90" required />
+            </label>
+            <div class="admin-form-actions">
+              <button class="whatsapp-button" id="adminSubmit" type="submit">Salvar/Publicar</button>
+              <button class="clear-button" id="adminCancelEdit" type="button" hidden>Cancelar edição</button>
+            </div>
+          </form>
+
+          <div class="admin-list-wrap">
+            <h4>Produtos ativos e ocultos</h4>
+            <div class="admin-list" id="adminProductList"></div>
+          </div>
+        </div>
+
+        <div class="admin-tab-panel" data-admin-panel="inventory">
+          <div class="admin-list-wrap">
+            <h4>Estoque e contabilidade simples</h4>
+            <p class="admin-form-note">Edite os campos da tabela. Os totais são calculados automaticamente.</p>
+            <div class="inventory-summary" id="inventorySummary"></div>
+            <div class="inventory-table-wrap">
+              <table class="inventory-table">
+                <thead>
+                  <tr>
+                    <th>Produto</th>
+                    <th>Estoque</th>
+                    <th>Custo un.</th>
+                    <th>Venda un.</th>
+                    <th>Vendidos</th>
+                    <th>Valor estoque</th>
+                    <th>Lucro estimado</th>
+                  </tr>
+                </thead>
+                <tbody id="inventoryTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-tab-panel" data-admin-panel="settings">
+          <form class="admin-form" id="settingsForm">
+            <h4>Personalização do site</h4>
+            <label>
+              Nome da loja
+              <input id="settingsStoreName" type="text" required />
+            </label>
+            <label>
+              Logo da marca
+              <input id="settingsLogo" type="file" accept="image/*" />
+            </label>
+            <label>
+              Imagem de fundo do site
+              <input id="settingsBackground" type="file" accept="image/*" />
+            </label>
+            <label>
+              Texto de endereço
+              <textarea id="settingsAddress" rows="3" required></textarea>
+            </label>
+            <div class="admin-form-actions">
+              <button class="whatsapp-button" type="submit">Salvar personalização</button>
+              <button class="clear-button" id="resetSettings" type="button">Restaurar padrão</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </aside>
+
+    <script src="app.js?v=16"></script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"75124c326cb447fe934cde04713ae013","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

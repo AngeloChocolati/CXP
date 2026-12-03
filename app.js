@@ -9,13 +9,10 @@ const attendants = {
   }
 };
 
-const ADMIN_USER = "Cxp";
-const ADMIN_PASS = "Co!369963";
 const CUSTOM_PRODUCTS_KEY = "coxipoCustomProducts";
 const PRODUCT_OVERRIDES_KEY = "coxipoProductOverrides";
 const HIDDEN_PRODUCTS_KEY = "coxipoHiddenProducts";
 const REMOVED_PRODUCTS_KEY = "coxipoRemovedProducts";
-const INVENTORY_KEY = "coxipoInventory";
 const SETTINGS_KEY = "coxipoSiteSettings";
 
 const defaultSettings = {
@@ -25,8 +22,6 @@ const defaultSettings = {
   address: "R. Nossa Sra. Aparecida, 205 - COXIPÓ, Chácara dos Pinheiros, Cuiabá - MT (Residência)"
 };
 
-// Troque os itens abaixo pelos produtos reais.
-// Para usar foto, coloque o arquivo na mesma pasta e preencha image: "nome-da-foto.jpg".
 const baseProducts = [
   {
     id: "camisa-brasil-cachorro-2026",
@@ -85,7 +80,6 @@ const state = {
   search: "",
   activeProductId: null,
   activeImageIndex: 0,
-  editingProductId: null,
   cart: new Map()
 };
 
@@ -115,34 +109,12 @@ const detailPrice = document.querySelector("#detailPrice");
 const detailAdd = document.querySelector("#detailAdd");
 const detailWhatsapp = document.querySelector("#detailWhatsapp");
 const siteMenu = document.querySelector("#siteMenu");
-const loginModal = document.querySelector("#loginModal");
-const loginForm = document.querySelector("#loginForm");
-const loginError = document.querySelector("#loginError");
-const adminModal = document.querySelector("#adminModal");
-const adminProductForm = document.querySelector("#adminProductForm");
-const adminProductList = document.querySelector("#adminProductList");
-const adminPhoto = document.querySelector("#adminPhoto");
-const adminTitleInput = document.querySelector("#adminTitleInput");
-const adminDescription = document.querySelector("#adminDescription");
-const adminPrice = document.querySelector("#adminPrice");
-const adminFormTitle = document.querySelector("#adminFormTitle");
-const adminFormNote = document.querySelector("#adminFormNote");
-const adminSubmit = document.querySelector("#adminSubmit");
-const adminCancelEdit = document.querySelector("#adminCancelEdit");
 const headerLogoLink = document.querySelector("#headerLogoLink");
 const headerLogo = document.querySelector("#headerLogo");
 const heroLogo = document.querySelector("#heroLogo");
 const heroSection = document.querySelector("#heroSection");
 const storeAddress = document.querySelector("#storeAddress");
 const drawerStoreName = document.querySelector("#drawerStoreName");
-const inventorySummary = document.querySelector("#inventorySummary");
-const inventoryTableBody = document.querySelector("#inventoryTableBody");
-const settingsForm = document.querySelector("#settingsForm");
-const settingsStoreName = document.querySelector("#settingsStoreName");
-const settingsLogo = document.querySelector("#settingsLogo");
-const settingsBackground = document.querySelector("#settingsBackground");
-const settingsAddress = document.querySelector("#settingsAddress");
-const resetSettings = document.querySelector("#resetSettings");
 
 function loadJson(key, fallback) {
   try {
@@ -150,10 +122,6 @@ function loadJson(key, fallback) {
   } catch {
     return fallback;
   }
-}
-
-function saveJson(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
 }
 
 function escapeHtml(value) {
@@ -171,10 +139,6 @@ function customProducts() {
 
 function productOverrides() {
   return loadJson(PRODUCT_OVERRIDES_KEY, {});
-}
-
-function inventoryData() {
-  return loadJson(INVENTORY_KEY, {});
 }
 
 function siteSettings() {
@@ -440,6 +404,10 @@ function renderCart() {
   });
 }
 
+function storeName() {
+  return siteSettings().storeName || defaultSettings.storeName;
+}
+
 function whatsappMessage(attendantName) {
   const items = cartItems();
 
@@ -482,49 +450,6 @@ function openWhatsapp(attendantKey) {
   closeAttendantPicker();
 }
 
-function openLoginModal() {
-  loginError.hidden = true;
-  loginForm.reset();
-  loginModal.classList.add("open");
-  siteMenu.classList.remove("open");
-}
-
-function closeLoginModal() {
-  loginModal.classList.remove("open");
-}
-
-function openAdminPanel() {
-  renderAdminList();
-  renderInventoryTable();
-  populateSettingsForm();
-  switchAdminTab("products");
-  adminModal.classList.add("open");
-}
-
-function closeAdminPanel() {
-  adminModal.classList.remove("open");
-  resetAdminForm();
-}
-
-function parsePrice(value) {
-  const normalized = String(value).replace(/\./g, "").replace(",", ".").replace(/[^\d.]/g, "");
-  const price = Number.parseFloat(normalized);
-  return Number.isFinite(price) ? price : NaN;
-}
-
-function fileToDataUrl(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-function storeName() {
-  return siteSettings().storeName || defaultSettings.storeName;
-}
-
 function applySiteSettings() {
   const settings = siteSettings();
   document.title = `${settings.storeName} | Catálogo Digital`;
@@ -538,254 +463,6 @@ function applySiteSettings() {
   heroSection.style.backgroundImage = `linear-gradient(180deg, rgba(8, 12, 20, 0.38), rgba(8, 12, 20, 0.44)), url("${settings.background}")`;
 }
 
-function populateSettingsForm() {
-  const settings = siteSettings();
-  settingsStoreName.value = settings.storeName;
-  settingsAddress.value = settings.address;
-  settingsLogo.value = "";
-  settingsBackground.value = "";
-}
-
-function switchAdminTab(tabName) {
-  document.querySelectorAll("[data-admin-tab]").forEach((button) => {
-    button.classList.toggle("active", button.dataset.adminTab === tabName);
-  });
-  document.querySelectorAll("[data-admin-panel]").forEach((panel) => {
-    panel.classList.toggle("active", panel.dataset.adminPanel === tabName);
-  });
-
-  if (tabName === "inventory") {
-    renderInventoryTable();
-  }
-
-  if (tabName === "settings") {
-    populateSettingsForm();
-  }
-}
-
-function inventoryNumber(value) {
-  const number = Number.parseFloat(String(value).replace(",", "."));
-  return Number.isFinite(number) ? number : 0;
-}
-
-function renderInventoryTable() {
-  const inventory = inventoryData();
-  const productsForInventory = allProducts({ includeHidden: true });
-  let totalStockValue = 0;
-  let totalEstimatedProfit = 0;
-  let totalSoldRevenue = 0;
-
-  inventoryTableBody.innerHTML = "";
-
-  productsForInventory.forEach((product) => {
-    const rowData = inventory[product.id] || {};
-    const stock = inventoryNumber(rowData.stock);
-    const cost = inventoryNumber(rowData.cost);
-    const sale = inventoryNumber(rowData.sale || product.price);
-    const sold = inventoryNumber(rowData.sold);
-    const stockValue = stock * cost;
-    const estimatedProfit = sold * (sale - cost);
-    const soldRevenue = sold * sale;
-
-    totalStockValue += stockValue;
-    totalEstimatedProfit += estimatedProfit;
-    totalSoldRevenue += soldRevenue;
-
-    const row = document.createElement("tr");
-    row.innerHTML = `
-      <td>${escapeHtml(product.name)}</td>
-      <td><input type="number" min="0" step="1" value="${stock}" data-product-id="${product.id}" data-field="stock"></td>
-      <td><input type="number" min="0" step="0.01" value="${cost}" data-product-id="${product.id}" data-field="cost"></td>
-      <td><input type="number" min="0" step="0.01" value="${sale}" data-product-id="${product.id}" data-field="sale"></td>
-      <td><input type="number" min="0" step="1" value="${sold}" data-product-id="${product.id}" data-field="sold"></td>
-      <td>${currency.format(stockValue)}</td>
-      <td>${currency.format(estimatedProfit)}</td>
-    `;
-    inventoryTableBody.append(row);
-  });
-
-  inventorySummary.innerHTML = `
-    <strong>Valor em estoque: ${currency.format(totalStockValue)}</strong>
-    <strong>Receita vendida: ${currency.format(totalSoldRevenue)}</strong>
-    <strong>Lucro estimado: ${currency.format(totalEstimatedProfit)}</strong>
-  `;
-}
-
-function updateInventoryField(productId, field, value) {
-  const inventory = inventoryData();
-  inventory[productId] = {
-    ...(inventory[productId] || {}),
-    [field]: inventoryNumber(value)
-  };
-  saveJson(INVENTORY_KEY, inventory);
-  renderInventoryTable();
-}
-
-function renderAdminList() {
-  const productsForAdmin = allProducts({ includeHidden: true });
-  adminProductList.innerHTML = "";
-
-  if (!productsForAdmin.length) {
-    adminProductList.innerHTML = `<p class="admin-empty">Nenhum produto cadastrado.</p>`;
-    return;
-  }
-
-  productsForAdmin.forEach((product) => {
-    const image = productImages(product)[0] || "";
-    const safeName = escapeHtml(product.name);
-    const item = document.createElement("div");
-    item.className = "admin-item";
-    item.innerHTML = `
-      <img src="${image}" alt="${safeName}">
-      <div>
-        <strong>${safeName}</strong>
-        <span>${currency.format(product.price)} • ${product.hidden ? "Oculto" : "Ativo"}</span>
-      </div>
-      <div class="admin-item-actions">
-        <button type="button" data-action="toggle">${product.hidden ? "Exibir" : "Ocultar"}</button>
-        <button type="button" data-action="edit">Editar</button>
-        <button type="button" data-action="remove">Remover</button>
-      </div>
-    `;
-
-    item.querySelector('[data-action="toggle"]').addEventListener("click", () => toggleProductVisibility(product.id));
-    item.querySelector('[data-action="edit"]').addEventListener("click", () => startEditProduct(product.id));
-    item.querySelector('[data-action="remove"]').addEventListener("click", () => removeProduct(product.id));
-    adminProductList.append(item);
-  });
-}
-
-function resetAdminForm() {
-  state.editingProductId = null;
-  adminProductForm.reset();
-  adminPhoto.required = true;
-  adminFormTitle.textContent = "Adicionar produto";
-  adminFormNote.textContent = "Para editar um anúncio, clique em “Editar” na lista.";
-  adminSubmit.textContent = "Salvar/Publicar";
-  adminCancelEdit.hidden = true;
-}
-
-function startEditProduct(productId) {
-  const product = findProduct(productId, { includeHidden: true });
-
-  if (!product) {
-    return;
-  }
-
-  state.editingProductId = productId;
-  adminTitleInput.value = product.name;
-  adminDescription.value = product.description;
-  adminPrice.value = currency.format(product.price).replace("R$", "").trim();
-  adminPhoto.value = "";
-  adminPhoto.required = false;
-  adminFormTitle.textContent = "Editar produto";
-  adminFormNote.textContent = "A foto é opcional ao editar. Envie uma nova apenas se quiser substituir a atual.";
-  adminSubmit.textContent = "Salvar alterações";
-  adminCancelEdit.hidden = false;
-  adminProductForm.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function toggleProductVisibility(productId) {
-  const hiddenIds = hiddenProductIds();
-  const nextHiddenIds = hiddenIds.includes(productId)
-    ? hiddenIds.filter((id) => id !== productId)
-    : [...hiddenIds, productId];
-
-  saveJson(HIDDEN_PRODUCTS_KEY, nextHiddenIds);
-  render();
-  renderAdminList();
-  renderInventoryTable();
-}
-
-function removeProduct(productId) {
-  const custom = customProducts();
-
-  if (custom.some((product) => product.id === productId)) {
-    saveJson(CUSTOM_PRODUCTS_KEY, custom.filter((product) => product.id !== productId));
-  } else {
-    saveJson(REMOVED_PRODUCTS_KEY, [...new Set([...removedProductIds(), productId])]);
-  }
-
-  saveJson(HIDDEN_PRODUCTS_KEY, hiddenProductIds().filter((id) => id !== productId));
-  state.cart.delete(productId);
-  if (state.editingProductId === productId) {
-    resetAdminForm();
-  }
-  render();
-  renderAdminList();
-  renderInventoryTable();
-}
-
-async function createProductFromAdminForm() {
-  const file = adminPhoto.files[0];
-  const title = adminTitleInput.value.trim();
-  const description = adminDescription.value.trim();
-  const price = parsePrice(adminPrice.value);
-  const editingProduct = state.editingProductId
-    ? findProduct(state.editingProductId, { includeHidden: true })
-    : null;
-
-  if ((!file && !editingProduct) || !title || !description || !Number.isFinite(price)) {
-    return;
-  }
-
-  const imageData = file ? await fileToDataUrl(file) : null;
-
-  if (editingProduct) {
-    const updatedProduct = {
-      ...editingProduct,
-      name: title,
-      price,
-      description,
-      images: imageData ? [imageData] : productImages(editingProduct)
-    };
-
-    if (editingProduct.custom) {
-      saveJson(
-        CUSTOM_PRODUCTS_KEY,
-        customProducts().map((product) => product.id === editingProduct.id ? updatedProduct : product)
-      );
-    } else {
-      saveJson(PRODUCT_OVERRIDES_KEY, {
-        ...productOverrides(),
-        [editingProduct.id]: {
-          name: updatedProduct.name,
-          price: updatedProduct.price,
-          description: updatedProduct.description,
-          category: updatedProduct.category,
-          tag: updatedProduct.tag,
-          images: updatedProduct.images
-        }
-      });
-    }
-
-    resetAdminForm();
-    render();
-    renderAdminList();
-    renderInventoryTable();
-    document.querySelector("#produtos").scrollIntoView({ behavior: "smooth", block: "start" });
-    return;
-  }
-
-  const product = {
-    id: `admin-${Date.now()}`,
-    name: title,
-    price,
-    category: "Roupas",
-    tag: "Novo",
-    description,
-    images: [imageData],
-    custom: true
-  };
-
-  saveJson(CUSTOM_PRODUCTS_KEY, [product, ...customProducts()]);
-  resetAdminForm();
-  render();
-  renderAdminList();
-  renderInventoryTable();
-  document.querySelector("#produtos").scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
 function render() {
   applySiteSettings();
   renderFilters();
@@ -795,17 +472,12 @@ function render() {
 
 document.querySelector("#openCart").addEventListener("click", () => cartDrawer.classList.add("open"));
 document.querySelector("#openMenu").addEventListener("click", () => siteMenu.classList.toggle("open"));
-document.querySelector("#openLogin").addEventListener("click", openLoginModal);
 document.querySelector("#closeCart").addEventListener("click", () => cartDrawer.classList.remove("open"));
 document.querySelector("#closeBackdrop").addEventListener("click", () => cartDrawer.classList.remove("open"));
 document.querySelector("#sendWhatsapp").addEventListener("click", openAttendantPicker);
 document.querySelector("#quickOrder").addEventListener("click", openAttendantPicker);
 document.querySelector("#closeAttendant").addEventListener("click", closeAttendantPicker);
 document.querySelector("#closeAttendantBackdrop").addEventListener("click", closeAttendantPicker);
-document.querySelector("#closeLogin").addEventListener("click", closeLoginModal);
-document.querySelector("#closeLoginBackdrop").addEventListener("click", closeLoginModal);
-document.querySelector("#closeAdmin").addEventListener("click", closeAdminPanel);
-document.querySelector("#closeAdminBackdrop").addEventListener("click", closeAdminPanel);
 document.querySelectorAll("[data-attendant]").forEach((button) => {
   button.addEventListener("click", () => openWhatsapp(button.dataset.attendant));
 });
@@ -836,8 +508,6 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     closeProductDetail();
     closeAttendantPicker();
-    closeLoginModal();
-    closeAdminPanel();
     siteMenu.classList.remove("open");
   }
 });
@@ -845,57 +515,6 @@ document.addEventListener("click", (event) => {
   if (!event.target.closest(".header-actions")) {
     siteMenu.classList.remove("open");
   }
-});
-loginForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const user = document.querySelector("#adminUser").value.trim();
-  const pass = document.querySelector("#adminPass").value;
-
-  if (user === ADMIN_USER && pass === ADMIN_PASS) {
-    closeLoginModal();
-    openAdminPanel();
-    return;
-  }
-
-  loginError.hidden = false;
-});
-adminProductForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  await createProductFromAdminForm();
-});
-adminCancelEdit.addEventListener("click", resetAdminForm);
-document.querySelectorAll("[data-admin-tab]").forEach((button) => {
-  button.addEventListener("click", () => switchAdminTab(button.dataset.adminTab));
-});
-inventoryTableBody.addEventListener("change", (event) => {
-  const input = event.target.closest("input[data-product-id]");
-
-  if (!input) {
-    return;
-  }
-
-  updateInventoryField(input.dataset.productId, input.dataset.field, input.value);
-});
-settingsForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const currentSettings = siteSettings();
-  const logoFile = settingsLogo.files[0];
-  const backgroundFile = settingsBackground.files[0];
-  const nextSettings = {
-    storeName: settingsStoreName.value.trim() || defaultSettings.storeName,
-    address: settingsAddress.value.trim() || defaultSettings.address,
-    logo: logoFile ? await fileToDataUrl(logoFile) : currentSettings.logo,
-    background: backgroundFile ? await fileToDataUrl(backgroundFile) : currentSettings.background
-  };
-
-  saveJson(SETTINGS_KEY, nextSettings);
-  applySiteSettings();
-  populateSettingsForm();
-});
-resetSettings.addEventListener("click", () => {
-  localStorage.removeItem(SETTINGS_KEY);
-  applySiteSettings();
-  populateSettingsForm();
 });
 productSearch.addEventListener("input", () => {
   state.search = productSearch.value.trim().toLowerCase();

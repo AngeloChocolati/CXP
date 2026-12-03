@@ -95,9 +95,9 @@ const baseProducts = [
     tag: "Adulto",
     description: "Modelo 2025, com brasão CBF bordado, acabamento na gola tecido dryfit. Tamanhos P M e G.",
     images: [
-      "images/BRA-MAS-AMARE-1.jpg",
-      "images/BRA-MAS-AMARE-2.jpg",
-      "images/BRA-MAS-AMARE-3.jpg"
+      "images/BRA-MAS-AMARE-1.webp",
+      "images/BRA-MAS-AMARE-2.webp",
+      "images/BRA-MAS-AMARE-3.webp"
     ]
   }
 ];

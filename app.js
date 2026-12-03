@@ -89,15 +89,28 @@ const baseProducts = [
   },
   {
     id: "camisa-brasil-2026-dryfit",
-    name: "Camisa Seleção Brasileira 2025",
+    name: "Camisa Seleção Brasileira 2026",
     price: 49.9,
     category: "Brasil",
     tag: "Adulto",
-    description: "Modelo 2025, com brasão CBF bordado, acabamento na gola tecido dryfit. Tamanhos P M e G.",
+    description: "Modelo 2026, com brasão CBF bordado, acabamento na gola tecido dryfit. Tamanhos P M e G.",
     images: [
       "images/BRA-MAS-AMARE-1.webp",
       "images/BRA-MAS-AMARE-2.webp",
       "images/BRA-MAS-AMARE-3.webp"
+    ]
+  },
+{
+    id: "camisa-brasil-2026-BLACK",
+    name: "Camisa BLACK Seleção Brasileira 2026",
+    price: 69.9,
+    category: "Brasil",
+    tag: "Adulto",
+    description: "Modelo 2025, com brasão CBF estampado, tecido dryfit. Tamanhos GG e XGG(G1).",
+    images: [
+      "images/BRA-MAS-BLACK-1.jpg",
+      "images/BRA-MAS-BLACK-2.jpg",
+      "images/BRA-MAS-BLACK-3.jpg"
     ]
   }
 ];

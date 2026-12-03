@@ -87,6 +87,19 @@ const baseProducts = [
       "images/FLA-REG-BRANCA-5.jpg"
     ]
   },
+  {
+    id: "camisa-brasil-2026-dryfit",
+    name: "Camisa Seleção Brasileira 2025",
+    price: 49.9,
+    category: "Brasil",
+    tag: "Adulto",
+    description: "Modelo 2025, com brasão CBF bordado, acabamento na gola tecido dryfit. Tamanhos P M e G.",
+    images: [
+      "images/BRA-MAS-AMARE-1.jpg",
+      "images/BRA-MAS-AMARE-2.jpg",
+      "images/BRA-MAS-AMARE-3.jpg"
+    ]
+  }
 ];
 
 const state = {

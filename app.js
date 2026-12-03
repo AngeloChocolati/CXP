@@ -71,7 +71,22 @@ const baseProducts = [
     images: [
       "images/camisa-flamengo-2026-brinde-1.jpg"
     ]
-  }
+  },
+  {
+    id: "regata-flamengo-branca-2025",
+    name: "Regata Flamengo Branca 2025",
+    price: 69.9,
+    category: "Flamengo",
+    tag: "Adulto",
+    description: "Modelo 2025 regata, com brasão bordado em fio dourado ouro, tecido dryfit. Tamanhos P e M.",
+    images: [
+      "images/FLA-REG-BRANCA-1.jpg",
+      "images/FLA-REG-BRANCA-2.jpg",
+      "images/FLA-REG-BRANCA-3.jpg",
+      "images/FLA-REG-BRANCA-4.jpg",
+      "images/FLA-REG-BRANCA-5.jpg"
+    ]
+  },
 ];
 
 const state = {

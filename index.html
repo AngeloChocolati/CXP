@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lobster&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=17" />
+    <link rel="stylesheet" href="styles.css?v=18" />
   </head>
   <body>
     <header class="topbar catalog-header">
@@ -66,27 +66,29 @@
         <button class="ghost-link" id="quickOrder" type="button">Pedir no Whatsapp</button>
       </div>
 
-      <section class="controls" aria-label="Filtros do catálogo">
-        <div>
-          <h3>Categorias</h3>
-          <div class="chip-row" id="categoryFilters"></div>
-        </div>
-        <div>
-          <h3>Filtrar por tipo</h3>
-          <div class="chip-row" id="tagFilters"></div>
-        </div>
-      </section>
-
-      <section class="product-section" id="produtos">
-        <div class="section-title">
+      <div class="catalog-layout">
+        <section class="controls" aria-label="Filtros do catálogo">
           <div>
-            <span>Catálogo</span>
-            <h3>Todos os produtos</h3>
+            <h3>Categorias</h3>
+            <div class="chip-row" id="categoryFilters"></div>
           </div>
-          <p id="resultCount"></p>
-        </div>
-        <div class="product-grid" id="productGrid"></div>
-      </section>
+          <div>
+            <h3>Filtrar por tipo</h3>
+            <div class="chip-row" id="tagFilters"></div>
+          </div>
+        </section>
+
+        <section class="product-section" id="produtos">
+          <div class="section-title">
+            <div>
+              <span>Catálogo</span>
+              <h3>Todos os produtos</h3>
+            </div>
+            <p id="resultCount"></p>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </section>
+      </div>
     </main>
 
     <aside class="drawer" id="cartDrawer" aria-label="Resumo do pedido">
@@ -179,7 +181,7 @@
       </div>
     </aside>
 
-    <script src="app.js?v=17"></script>
+    <script src="app.js?v=18"></script>
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"75124c326cb447fe934cde04713ae013","r":1,"spa":2}' crossorigin="anonymous"></script>
   </body>
 </html>

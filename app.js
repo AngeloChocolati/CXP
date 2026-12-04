@@ -37,9 +37,9 @@ const baseProducts = [
     ]
   },
   {
-    id: "camisa-brasi-2026-bordada",
+    id: "camisa-brasi-2026-estampada",
     name: "Camisa Brasi 2026 Bordada",
-    price: 49.9,
+    price: 39.9,
     category: "Roupas",
     tag: "Adulto",
     description: "Modelo 2026. Tamanhos P ao GG.",
@@ -100,8 +100,8 @@ const baseProducts = [
       "images/BRA-MAS-AMARE-3.webp"
     ]
   },
-{
-    id: "camisa brasil 2026 BLACK",
+  {
+    id: "camisa-brasil-2026-black",
     name: "Camisa BLACK Seleção Brasileira 2026",
     price: 69.9,
     category: "Brasil",
@@ -113,13 +113,12 @@ const baseProducts = [
       "images/BRA-MAS-BLACK-3.jpg"
     ]
   },
-  const baseProducts = [
   {
     id: "fla-mas-rubro-premium",
     name: "Flamengo Masculino Rubro Golo polo Premium 2026",
     category: "Flamengo",
     tag: "Masculino",
-    price: 79.90,
+    price: 79.9,
     images: [
       "images/FLA-MAS-RUBRO-PREMIUM-1.jpg",
       "images/FLA-MAS-RUBRO-PREMIUM-2.jpg",
@@ -131,7 +130,7 @@ const baseProducts = [
     name: "Flamengo Masculino gola polo Poliester",
     category: "Flamengo",
     tag: "Masculino",
-    price: 59.90,
+    price: 59.9,
     images: [
       "images/FLA-MAS-TRAD-1.jpg",
       "images/FLA-MAS-TRAD-2.jpg",
@@ -143,7 +142,7 @@ const baseProducts = [
     name: "Flamengo Vermelha 2° Uniforme, dryfit Premium 2026 P, M, G e GG",
     category: "Flamengo",
     tag: "Masculino",
-    price: 79.90,
+    price: 79.9,
     images: [
       "images/FLA-MAS-VERMELHO-BET-1.jpg",
       "images/FLA-MAS-VERMELHO-BET-2.jpg",
@@ -155,7 +154,7 @@ const baseProducts = [
     name: "Flamengo Vermelha flabet, dryfit Premium 2025 - Modelo Único (G)",
     category: "Flamengo",
     tag: "Masculino",
-    price: 79.90,
+    price: 79.9,
     images: [
       "images/FLA-MAS-VERM-1.jpg"
     ]
@@ -165,7 +164,7 @@ const baseProducts = [
     name: "Flamengo REGATA Vermelha dryfit Premium 2026 - Modelo Unictamanho (M)",
     category: "Flamengo",
     tag: "Masculino",
-    price: 79.90,
+    price: 79.9,
     images: [
       "images/FLA-MAS-REG-VERM-1.jpg",
       "images/FLA-MAS-REG-VERM-2.jpg",
@@ -178,7 +177,7 @@ const baseProducts = [
     name: "Flamengo Feminino Camisa Baby look dryfit Premium 2026",
     category: "Flamengo",
     tag: "Feminino",
-    price: 79.90,
+    price: 79.9,
     images: [
       "images/FLA-FEM-B&B-1.jpg",
       "images/FLA-FEM-B&B-2.jpg",
@@ -190,7 +189,7 @@ const baseProducts = [
     name: "Internacional 2026 Masculino Vermelha ou Branca P, M, G e GG",
     category: "Internacional",
     tag: "Masculino",
-    price: 79.90,
+    price: 79.9,
     images: [
       "images/INTER-MAS-VERM-1.jpg",
       "images/INTER-MAS-V&B-2.jpg",
@@ -202,7 +201,7 @@ const baseProducts = [
     name: "Fluminense 2026 Masculino Branca ou Tricolor M G GG e XGG",
     category: "Fluminense",
     tag: "Masculino",
-    price: 79.90,
+    price: 79.9,
     images: [
       "images/FLU-MAS-TRI&B-1.jpg",
       "images/FLU-MAS-TRI&B-2.jpg"
@@ -213,7 +212,7 @@ const baseProducts = [
     name: "Botafogo Masculino 2025 Modelo Único Tamanho (G)",
     category: "Botafogo",
     tag: "Masculino",
-    price: 79.90,
+    price: 79.9,
     images: [
       "images/BOT-MAS-P&A-1.jpg",
       "images/BOT-MAS-P&A-2.jpg"
@@ -224,7 +223,7 @@ const baseProducts = [
     name: "Camisa Corinthians 2026 dryfit Premium P, M, G, e GG",
     category: "Corinthians",
     tag: "Masculino",
-    price: 79.90,
+    price: 79.9,
     images: [
       "images/COR-MAS-P&L-0.jpg",
       "images/COR-MAS-P&L-1.jpg",
@@ -235,10 +234,10 @@ const baseProducts = [
   },
   {
     id: "cor-inf-pl",
-    name: "Conjunto Corinthians Infantil Preta e laranja 2,4,6,8,10 e 12 anos",",
+    name: "Conjunto Corinthians Infantil Preta e laranja 2,4,6,8,10 e 12 anos",
     category: "Corinthians",
     tag: "Infantil",
-    price: 69.90,
+    price: 69.9,
     images: [
       "images/COR-INF-P&L-1.jpg",
       "images/COR-INF-P&L-2.jpg",
@@ -250,7 +249,7 @@ const baseProducts = [
     name: "Conjunto Sao Paulo Infantil 2,4,6,8,10 e 12 anos",
     category: "São Paulo",
     tag: "Infantil",
-    price: 69.90,
+    price: 69.9,
     images: [
       "images/SP-INF-BNC-1.jpg",
       "images/SP-INF-BNC-2.jpg",
@@ -262,7 +261,7 @@ const baseProducts = [
     name: "Camisa São Paulo 2026 dryfit Premium P, M, G, e GG",
     category: "São Paulo",
     tag: "Masculino",
-    price: 79.90,
+    price: 79.9,
     images: [
       "images/SP-MAS-TRI-1.jpg",
       "images/SP-MAS-TRI-2.jpg",
@@ -275,7 +274,7 @@ const baseProducts = [
     name: "Camisa Palmeiras 2026 Dryfit Premium P, M, G e GG",
     category: "Palmeiras",
     tag: "Masculino",
-    price: 79.90,
+    price: 79.9,
     images: [
       "images/PAL-MAS-V&B-1.jpg",
       "images/PAL-MAS-V&B-2.jpg",
@@ -292,7 +291,7 @@ const baseProducts = [
     name: "Conjunto Corinthians Infantil 2,4,6,8,10 e 12 anos",
     category: "Corinthians",
     tag: "Masculino",
-    price: 69.90,
+    price: 69.9,
     images: [
       "images/COR-MAS-P&B-1.jpg",
       "images/COR-MAS-P&B-2.jpg",
@@ -306,7 +305,7 @@ const baseProducts = [
     name: "Conjunto Vasco Infantil 2,4,6,8,10 e 12 anos",
     category: "Vasco",
     tag: "Infantil",
-    price: 69.90,
+    price: 69.9,
     images: [
       "images/VAS-INF-BNC-2.jpg",
       "images/VAS-INF-BNC-3.jpg",
@@ -484,7 +483,7 @@ function renderProducts() {
 
     const images = product.images || (product.image ? [product.image] : []);
     const safeName = escapeHtml(product.name);
-    const safeDescription = escapeHtml(product.description);
+    const safeDescription = escapeHtml(product.description || "");
     const safeCategory = escapeHtml(product.category);
     const mediaContent = images.length
       ? `
@@ -569,7 +568,7 @@ function renderProductDetail() {
   detailMainImage.alt = product.name;
   detailCategory.textContent = `${product.category} • ${product.tag}`;
   detailTitle.textContent = product.name;
-  detailDescription.textContent = product.description;
+  detailDescription.textContent = product.description || "";
   detailPrice.textContent = currency.format(product.price);
   detailThumbs.innerHTML = "";
 

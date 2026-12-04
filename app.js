@@ -112,6 +112,207 @@ const baseProducts = [
       "images/BRA-MAS-BLACK-2.jpg",
       "images/BRA-MAS-BLACK-3.jpg"
     ]
+  },
+  const baseProducts = [
+  {
+    id: "fla-mas-rubro-premium",
+    name: "Flamengo Masculino Rubro Golo polo Premium 2026",
+    category: "Flamengo",
+    tag: "Masculino",
+    price: 79.90,
+    images: [
+      "images/FLA-MAS-RUBRO-PREMIUM-1.jpg",
+      "images/FLA-MAS-RUBRO-PREMIUM-2.jpg",
+      "images/FLA-MAS-RUBRO-PREMIUM-3.jpg"
+    ]
+  },
+  {
+    id: "fla-mas-trad",
+    name: "Flamengo Masculino gola polo Poliester",
+    category: "Flamengo",
+    tag: "Masculino",
+    price: 59.90,
+    images: [
+      "images/FLA-MAS-TRAD-1.jpg",
+      "images/FLA-MAS-TRAD-2.jpg",
+      "images/FLA-MAS-TRAD-3.jpg"
+    ]
+  },
+  {
+    id: "fla-mas-vermelho-bet",
+    name: "Flamengo Vermelha 2° Uniforme, dryfit Premium 2026 P, M, G e GG",
+    category: "Flamengo",
+    tag: "Masculino",
+    price: 79.90,
+    images: [
+      "images/FLA-MAS-VERMELHO-BET-1.jpg",
+      "images/FLA-MAS-VERMELHO-BET-2.jpg",
+      "images/FLA-MAS-VERMELHO-BET-3.jpg"
+    ]
+  },
+  {
+    id: "fla-mas-verm",
+    name: "Flamengo Vermelha flabet, dryfit Premium 2025 - Modelo Único (G)",
+    category: "Flamengo",
+    tag: "Masculino",
+    price: 79.90,
+    images: [
+      "images/FLA-MAS-VERM-1.jpg"
+    ]
+  },
+  {
+    id: "fla-mas-reg-verm",
+    name: "Flamengo REGATA Vermelha dryfit Premium 2026 - Modelo Unictamanho (M)",
+    category: "Flamengo",
+    tag: "Masculino",
+    price: 79.90,
+    images: [
+      "images/FLA-MAS-REG-VERM-1.jpg",
+      "images/FLA-MAS-REG-VERM-2.jpg",
+      "images/FLA-MAS-REG-VERM-3.jpg",
+      "images/FLA-MAS-REG-VERM-4.jpg"
+    ]
+  },
+  {
+    id: "fla-fem-bb",
+    name: "Flamengo Feminino Camisa Baby look dryfit Premium 2026",
+    category: "Flamengo",
+    tag: "Feminino",
+    price: 79.90,
+    images: [
+      "images/FLA-FEM-B&B-1.jpg",
+      "images/FLA-FEM-B&B-2.jpg",
+      "images/FLA-FEM-B&B-3.jpg"
+    ]
+  },
+  {
+    id: "inter-mas-verm",
+    name: "Internacional 2026 Masculino Vermelha ou Branca P, M, G e GG",
+    category: "Internacional",
+    tag: "Masculino",
+    price: 79.90,
+    images: [
+      "images/INTER-MAS-VERM-1.jpg",
+      "images/INTER-MAS-V&B-2.jpg",
+      "images/INTER-MAS-V&B-3.jpg"
+    ]
+  },
+  {
+    id: "flu-mas-trib",
+    name: "Fluminense 2026 Masculino Branca ou Tricolor M G GG e XGG",
+    category: "Fluminense",
+    tag: "Masculino",
+    price: 79.90,
+    images: [
+      "images/FLU-MAS-TRI&B-1.jpg",
+      "images/FLU-MAS-TRI&B-2.jpg"
+    ]
+  },
+  {
+    id: "bot-mas-pa",
+    name: "Botafogo Masculino 2025 Modelo Único Tamanho (G)",
+    category: "Botafogo",
+    tag: "Masculino",
+    price: 79.90,
+    images: [
+      "images/BOT-MAS-P&A-1.jpg",
+      "images/BOT-MAS-P&A-2.jpg"
+    ]
+  },
+  {
+    id: "cor-mas-pl",
+    name: "Camisa Corinthians 2026 dryfit Premium P, M, G, e GG",
+    category: "Corinthians",
+    tag: "Masculino",
+    price: 79.90,
+    images: [
+      "images/COR-MAS-P&L-0.jpg",
+      "images/COR-MAS-P&L-1.jpg",
+      "images/COR-MAS-P&L-2.jpg",
+      "images/COR-MAS-P&L-3.jpg",
+      "images/COR-MAS-P&L-4.jpg"
+    ]
+  },
+  {
+    id: "cor-inf-pl",
+    name: "Conjunto Corinthians Infantil Preta e laranja 2,4,6,8,10 e 12 anos",",
+    category: "Corinthians",
+    tag: "Infantil",
+    price: 69.90,
+    images: [
+      "images/COR-INF-P&L-1.jpg",
+      "images/COR-INF-P&L-2.jpg",
+      "images/COR-INF-P&L-3.jpg"
+    ]
+  },
+  {
+    id: "sp-inf-bnc",
+    name: "Conjunto Sao Paulo Infantil 2,4,6,8,10 e 12 anos",
+    category: "São Paulo",
+    tag: "Infantil",
+    price: 69.90,
+    images: [
+      "images/SP-INF-BNC-1.jpg",
+      "images/SP-INF-BNC-2.jpg",
+      "images/SP-INF-BNC-3.jpg"
+    ]
+  },
+  {
+    id: "sp-mas-tri",
+    name: "Camisa São Paulo 2026 dryfit Premium P, M, G, e GG",
+    category: "São Paulo",
+    tag: "Masculino",
+    price: 79.90,
+    images: [
+      "images/SP-MAS-TRI-1.jpg",
+      "images/SP-MAS-TRI-2.jpg",
+      "images/SP-MAS-TRI-3.jpg",
+      "images/SP-MAS-TRI-4.jpg"
+    ]
+  },
+  {
+    id: "pal-mas-vb",
+    name: "Camisa Palmeiras 2026 Dryfit Premium P, M, G e GG",
+    category: "Palmeiras",
+    tag: "Masculino",
+    price: 79.90,
+    images: [
+      "images/PAL-MAS-V&B-1.jpg",
+      "images/PAL-MAS-V&B-2.jpg",
+      "images/PAL-MAS-V&B-3.jpg",
+      "images/PAL-MAS-V&B-4.jpg",
+      "images/PAL-MAS-V&B-5.jpg",
+      "images/PAL-MAS-V&B-6.jpg",
+      "images/PAL-MAS-V&B-7.jpg",
+      "images/PAL-MAS-V&B-8.jpg"
+    ]
+  },
+  {
+    id: "cor-mas-pb",
+    name: "Conjunto Corinthians Infantil 2,4,6,8,10 e 12 anos",
+    category: "Corinthians",
+    tag: "Masculino",
+    price: 69.90,
+    images: [
+      "images/COR-MAS-P&B-1.jpg",
+      "images/COR-MAS-P&B-2.jpg",
+      "images/COR-MAS-P&B-3.jpg",
+      "images/COR-MAS-P&B-4.jpg",
+      "images/COR-MAS-P&B-5.jpg"
+    ]
+  },
+  {
+    id: "vas-inf-bnc",
+    name: "Conjunto Vasco Infantil 2,4,6,8,10 e 12 anos",
+    category: "Vasco",
+    tag: "Infantil",
+    price: 69.90,
+    images: [
+      "images/VAS-INF-BNC-2.jpg",
+      "images/VAS-INF-BNC-3.jpg",
+      "images/VAS-INF-BNC-4.jpg",
+      "images/VAS-INF-BNC-5.jpg"
+    ]
   }
 ];
 

@@ -668,8 +668,7 @@ function whatsappMessage(attendantName) {
     "Por favor, confirme a disponibilidade."
   ];
 
-  return lines.join("
-");
+  return lines.join("\n");
 }
 
 function openAttendantPicker() {
